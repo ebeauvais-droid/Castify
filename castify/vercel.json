@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/production", "dest": "/pages/production.html" },
+    { "src": "/intermittent", "dest": "/pages/intermittent.html" }
+  ]
+}

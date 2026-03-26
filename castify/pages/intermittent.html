@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Castify — Mon espace</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">Castify<span>Mon espace</span></div>
+    <nav>
+      <div class="nav-item active" data-panel="notifications">🔔 Mes demandes</div>
+      <div class="nav-item" data-panel="disponibilites">📅 Mes disponibilités</div>
+      <div class="nav-item" data-panel="profil">👤 Mon profil</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="user-initials">?</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name-display">Chargement...</div>
+          <div class="user-role">Intermittent</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="logout()" style="margin-top:8px;width:100%;">Déconnexion</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Mes demandes</div>
+        <div class="topbar-sub" id="topbar-sub">Répondez aux demandes de disponibilité</div>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- ── NOTIFICATIONS ── -->
+      <div class="panel active" id="panel-notifications">
+        <div class="portal-hero">
+          <div style="font-size:36px;">👋</div>
+          <div>
+            <h2 id="hero-name">Bonjour !</h2>
+            <p id="hero-sub">Consultez et répondez à vos demandes de disponibilité.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-header"><div class="card-title">🔔 En attente de réponse</div></div>
+          <div id="demandes-pending" style="padding:16px;">Chargement...</div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">✅ Mes réponses récentes</div></div>
+          <div id="demandes-answered" style="padding:16px;">Chargement...</div>
+        </div>
+      </div>
+
+      <!-- ── DISPONIBILITÉS ── -->
+      <div class="panel" id="panel-disponibilites">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📅 Mes disponibilités</div>
+            <button class="btn btn-primary btn-sm" onclick="saveDispos()">Enregistrer</button>
+          </div>
+          <div style="padding:20px;">
+            <p style="font-size:13px;color:var(--text-muted);margin-bottom:16px;">
+              Cliquez sur un jour pour basculer entre disponible ✅ et indisponible ❌.
+            </p>
+            <div id="cal-header" class="cal-header"></div>
+            <div id="cal-grid" class="avail-grid"></div>
+            <div class="cal-legend">
+              <span><span style="color:var(--green);">●</span> Disponible</span>
+              <span><span style="color:var(--red);">●</span> Indisponible</span>
+              <span><span style="color:var(--text-muted);">●</span> Non renseigné</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROFIL ── -->
+      <div class="panel" id="panel-profil">
+        <div class="card">
+          <div class="card-header"><div class="card-title">👤 Mon profil</div></div>
+          <div style="padding:24px;">
+            <div class="form-grid">
+              <div class="form-group"><label>Prénom</label><input type="text" id="profil-prenom"/></div>
+              <div class="form-group"><label>Nom</label><input type="text" id="profil-nom"/></div>
+              <div class="form-group"><label>Téléphone</label><input type="tel" id="profil-tel"/></div>
+              <div class="form-group"><label>Ville</label><input type="text" id="profil-ville"/></div>
+              <div class="form-group">
+                <label>Métier</label>
+                <select id="profil-metier">
+                  <option>Cadreur</option><option>Chef opérateur</option>
+                  <option>Technicien son</option><option>Régisseur</option>
+                  <option>Maquilleur</option><option>Habilleur</option>
+                  <option>Électricien</option><option>Machiniste</option>
+                  <option>Scripte</option><option>Monteur</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Tarif journalier souhaité (€)</label>
+                <input type="number" id="profil-tarif"/>
+              </div>
+              <div class="form-group full">
+                <label>Notes / équipement</label>
+                <textarea id="profil-notes"></textarea>
+              </div>
+            </div>
+            <hr class="divider"/>
+            <div class="form-actions">
+              <button class="btn btn-primary" onclick="saveProfil()">Enregistrer le profil</button>
+            </div>
+            <div id="profil-message" class="auth-message hidden" style="margin-top:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/intermittent.js"></script>
+</body>
+</html>

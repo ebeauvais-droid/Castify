@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Castify — Production</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+
+<div class="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo">Castify<span>Production</span></div>
+    <nav>
+      <div class="nav-item active" data-panel="dashboard">📊 Tableau de bord</div>
+      <div class="nav-item" data-panel="demandes">📋 Demandes</div>
+      <div class="nav-item" data-panel="nouvelle-demande">➕ Nouvelle demande</div>
+      <div class="nav-item" data-panel="intermittents">👥 Intermittents</div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar" id="user-initials">?</div>
+        <div class="user-info">
+          <div class="user-name" id="user-email">Chargement...</div>
+          <div class="user-role">Chargée de production</div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="logout()" style="margin-top:8px;width:100%;">Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title" id="topbar-title">Tableau de bord</div>
+        <div class="topbar-sub" id="topbar-sub">Vue d'ensemble</div>
+      </div>
+      <button class="btn btn-primary" onclick="showPanel('nouvelle-demande')">+ Nouvelle demande</button>
+    </div>
+
+    <div class="content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="panel active" id="panel-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card" id="stat-total">
+            <div class="stat-label">Intermittents</div>
+            <div class="stat-value">—</div>
+            <div class="stat-sub">dans votre vivier</div>
+          </div>
+          <div class="stat-card green" id="stat-dispo">
+            <div class="stat-label">Disponibles</div>
+            <div class="stat-value">—</div>
+            <div class="stat-sub">cette semaine</div>
+          </div>
+          <div class="stat-card orange" id="stat-attente">
+            <div class="stat-label">En attente</div>
+            <div class="stat-value">—</div>
+            <div class="stat-sub">réponses attendues</div>
+          </div>
+          <div class="stat-card accent" id="stat-demandes">
+            <div class="stat-label">Demandes actives</div>
+            <div class="stat-value">—</div>
+            <div class="stat-sub">en cours</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Dernières demandes</div>
+            <button class="btn btn-ghost btn-sm" onclick="showPanel('demandes')">Voir tout →</button>
+          </div>
+          <div id="dashboard-demandes-list" class="list-placeholder">Chargement...</div>
+        </div>
+      </div>
+
+      <!-- ── DEMANDES ── -->
+      <div class="panel" id="panel-demandes">
+        <div id="demandes-list" class="list-placeholder">Chargement...</div>
+      </div>
+
+      <!-- ── NOUVELLE DEMANDE ── -->
+      <div class="panel" id="panel-nouvelle-demande">
+        <div class="card">
+          <div class="card-header"><div class="card-title">Créer une demande</div></div>
+          <div style="padding:24px;">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>Nom du projet *</label>
+                <input type="text" id="nd-projet" placeholder="ex: Tournage clip XY"/>
+              </div>
+              <div class="form-group">
+                <label>Date *</label>
+                <input type="date" id="nd-date"/>
+              </div>
+              <div class="form-group">
+                <label>Heure de prise en charge</label>
+                <input type="time" id="nd-heure" value="08:00"/>
+              </div>
+              <div class="form-group">
+                <label>Lieu *</label>
+                <input type="text" id="nd-lieu" placeholder="Ville ou adresse"/>
+              </div>
+              <div class="form-group">
+                <label>Type de production</label>
+                <select id="nd-type">
+                  <option>Tournage fiction</option>
+                  <option>Clip musical</option>
+                  <option>Émission TV plateau</option>
+                  <option>Concert / live</option>
+                  <option>Documentaire</option>
+                  <option>Publicité</option>
+                  <option>Autre</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Profil recherché *</label>
+                <select id="nd-profil">
+                  <option>Cadreur</option><option>Chef opérateur</option>
+                  <option>Technicien son</option><option>Régisseur</option>
+                  <option>Maquilleur</option><option>Habilleur</option>
+                  <option>Électricien</option><option>Machiniste</option>
+                  <option>Scripte</option><option>Monteur</option>
+                  <option>Chef décorateur</option><option>Photographe de plateau</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Nombre de personnes</label>
+                <input type="number" id="nd-nb" min="1" value="1"/>
+              </div>
+              <div class="form-group">
+                <label>Tarif journalier (€)</label>
+                <input type="number" id="nd-tarif" placeholder="ex: 350"/>
+              </div>
+              <div class="form-group full">
+                <label>Détails / notes</label>
+                <textarea id="nd-details" placeholder="Informations pour les intermittents..."></textarea>
+              </div>
+              <div class="form-group full">
+                <label>Envoyer à ces intermittents *</label>
+                <div id="nd-intermittents-list" class="checkbox-group">Chargement...</div>
+              </div>
+            </div>
+            <hr class="divider"/>
+            <div class="form-actions">
+              <button class="btn btn-ghost" onclick="showPanel('demandes')">Annuler</button>
+              <button class="btn btn-primary" id="send-btn" onclick="createDemande()">📨 Envoyer la demande</button>
+            </div>
+            <div id="nd-message" class="auth-message hidden" style="margin-top:12px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── INTERMITTENTS ── -->
+      <div class="panel" id="panel-intermittents">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Vivier d'intermittents</div>
+            <button class="btn btn-primary btn-sm" onclick="openModal('modal-add')">+ Ajouter</button>
+          </div>
+          <div id="intermittents-list" class="list-placeholder">Chargement...</div>
+        </div>
+      </div>
+
+    </div><!-- /content -->
+  </main>
+</div>
+
+<!-- MODAL: Ajouter intermittent -->
+<div class="modal-overlay hidden" id="modal-add">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">➕ Ajouter un intermittent</div>
+      <button class="modal-close" onclick="closeModal('modal-add')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group"><label>Prénom *</label><input type="text" id="add-prenom"/></div>
+        <div class="form-group"><label>Nom *</label><input type="text" id="add-nom"/></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="add-email"/></div>
+        <div class="form-group"><label>Téléphone</label><input type="tel" id="add-tel"/></div>
+        <div class="form-group">
+          <label>Métier *</label>
+          <select id="add-metier">
+            <option>Cadreur</option><option>Chef opérateur</option>
+            <option>Technicien son</option><option>Régisseur</option>
+            <option>Maquilleur</option><option>Habilleur</option>
+            <option>Électricien</option><option>Machiniste</option>
+            <option>Scripte</option><option>Monteur</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Ville</label><input type="text" id="add-ville"/></div>
+        <div class="form-group full"><label>Notes</label><textarea id="add-notes" style="min-height:60px;"></textarea></div>
+      </div>
+      <hr class="divider"/>
+      <div class="form-actions">
+        <button class="btn btn-ghost" onclick="closeModal('modal-add')">Annuler</button>
+        <button class="btn btn-primary" onclick="addIntermittent()">Ajouter</button>
+      </div>
+      <div id="add-message" class="auth-message hidden" style="margin-top:10px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Détail demande -->
+<div class="modal-overlay hidden" id="modal-demande">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-demande-title">Détail de la demande</div>
+      <button class="modal-close" onclick="closeModal('modal-demande')">✕</button>
+    </div>
+    <div class="modal-body" id="modal-demande-body">Chargement...</div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/production.js"></script>
+</body>
+</html>
